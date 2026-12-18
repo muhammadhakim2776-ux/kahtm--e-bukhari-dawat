@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پروقار عظیم الشان ختمِ بخاری شریف | جامعہ اسلامیہ انوار العلوم، ملتان</title>
+
+  <!-- Google Fonts: Urdu Nastaliq, Naskh/Amiri & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       Design Tokens & Base Theme (Royal Emerald & Antique Gold)
+       ===================================================================== */
+    :root {
+      --bg-deep: #041d17;
+      --bg-primary: #06251d;
+      --bg-card: #0a3328;
+      --bg-elevated: #0f4436;
+      --gold: #e4bc48;
+      --gold-light: #f9e396;
+      --gold-dim: rgba(228, 188, 72, 0.35);
+      --gold-border: rgba(228, 188, 72, 0.5);
+      --cream: #fcf8ee;
+      --muted: #d7e6df;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(20, 88, 69, 0.55) 0%, transparent 60%),
+        radial-gradient(circle at 15% 80%, rgba(228, 188, 72, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(228, 188, 72, 0.07) 0%, transparent 45%);
+      color: var(--cream);
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      line-height: 1.95;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      direction: ltr;
+      line-height: 1.65;
+    }
+
+    .urdu-display {
+      font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+      line-height: 2.2 !important;
+      padding-top: 4px;
+      padding-bottom: 4px;
+    }
+
+    body.en .urdu-display {
+      font-family: 'Playfair Display', Georgia, serif;
+      line-height: 1.3 !important;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      line-height: 1.95;
+    }
+
+    /* Subtle Geometric SVG Background Pattern */
+    .islamic-pattern-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.065;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e4bc48' stroke-width='1'%3E%3Cpath d='M40 0l11.7 28.3L80 40 51.7 51.7 40 80 28.3 51.7 0 40l28.3-11.7z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px;
+    }
+
+    /* =====================================================================
+       Main Content Layout & Components
+       ===================================================================== */
+    .main-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 16px 14px 112px;
+    }
+
+    @media (min-width: 640px) {
+      .main-wrapper {
+        padding: 22px 22px 120px;
+      }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+
+    .lang-btn {
+      background-color: var(--bg-elevated);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 8px 20px;
+      min-height: 44px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      background-color: var(--gold);
+      color: var(--bg-deep);
+    }
+
+    /* Top Glowing Durood-o-Salam Banner */
+    .durood-banner {
+      background: linear-gradient(90deg, rgba(10, 51, 40, 0.92), rgba(19, 77, 62, 0.96), rgba(10, 51, 40, 0.92));
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 14px 18px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 0 24px rgba(228, 188, 72, 0.18);
+    }
+
+    .durood-arabic {
+      color: var(--gold-light);
+      font-size: clamp(1.25rem, 3.8vw, 1.72rem);
+      font-weight: 700;
+      text-shadow: 0 0 14px rgba(249, 227, 150, 0.35);
+    }
+
+    /* Arched Mehrab Hero Card */
+    .hero-mehrab {
+      background: linear-gradient(180deg, #0e3f32 0%, #07261e 100%);
+      border: 2px solid var(--gold-border);
+      border-radius: 220px 220px 28px 28px;
+      padding: 46px 18px 30px;
+      text-align: center;
+      margin-bottom: 22px;
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 6px rgba(228, 188, 72, 0.08);
+    }
+
+    @media (min-width: 640px) {
+      .hero-mehrab {
+        padding: 58px 32px 36px;
+      }
+    }
+
+    .bismillah-text {
+      color: var(--gold-light);
+      font-size: clamp(1.35rem, 4vw, 1.9rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .guest-banner {
+      background: rgba(15, 68, 54, 0.88);
+      border: 1.5px solid var(--gold-light);
+      border-radius: 18px;
+      padding: 14px 20px;
+      margin: 0 auto 20px;
+      max-width: 660px;
+      color: var(--cream);
+      font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+      font-size: clamp(0.98rem, 2.9vw, 1.15rem);
+      line-height: 2.2;
+      white-space: pre-line;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    body.en .guest-banner {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+    }
+
+    .hero-title {
+      color: var(--gold-light);
+      font-size: clamp(1.75rem, 5.2vw, 2.75rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-venue {
+      color: var(--cream);
+      font-size: clamp(1.05rem, 3.1vw, 1.28rem);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero-date {
+      color: var(--gold);
+      font-size: clamp(0.98rem, 2.9vw, 1.15rem);
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    /* Countdown */
+    .countdown-heading {
+      color: var(--gold-light);
+      font-size: clamp(1.08rem, 3.2vw, 1.32rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 480px) {
+      .countdown-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .time-box {
+      background-color: var(--bg-deep);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 12px 8px;
+    }
+
+    .time-num {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--gold-light);
+      font-size: clamp(1.45rem, 4.2vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .time-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .commenced-banner {
+      background-color: var(--bg-elevated);
+      border: 1.5px solid var(--gold-light);
+      border-radius: 16px;
+      padding: 16px 20px;
+      color: var(--gold-light);
+      font-size: clamp(1.12rem, 3.4vw, 1.42rem);
+      font-weight: 700;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 22px;
+      padding: 24px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    @media (min-width: 640px) {
+      .section-card {
+        padding: 28px 26px;
+      }
+    }
+
+    .section-heading {
+      color: var(--gold-light);
+      font-size: clamp(1.35rem, 3.8vw, 1.7rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .info-card {
+      background-color: var(--bg-deep);
+      border: 1px solid var(--gold-dim);
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: center;
+      height: 100%;
+    }
+
+    .info-kicker {
+      color: var(--gold);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      color: var(--cream);
+      font-size: clamp(0.98rem, 2.8vw, 1.12rem);
+      font-weight: 600;
+    }
+
+    .figure-card {
+      background-color: var(--bg-deep);
+      border: 1px solid var(--gold-dim);
+      border-right: 4px solid var(--gold);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    body.en .figure-card {
+      border-right: 1px solid var(--gold-dim);
+      border-left: 4px solid var(--gold);
+    }
+
+    .figure-role {
+      color: var(--gold);
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .figure-name {
+      color: var(--cream);
+      font-size: clamp(1.1rem, 3.2vw, 1.3rem);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Prominent Action Buttons (Maps, Calendar, WhatsApp Share) */
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .action-btn-gold {
+      background: linear-gradient(135deg, #f9e396 0%, #e4bc48 100%);
+      color: #041d17;
+      border: 1px solid #fff3c4;
+      box-shadow: 0 8px 22px rgba(228, 188, 72, 0.28);
+    }
+
+    .action-btn-emerald {
+      background-color: var(--bg-elevated);
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .action-btn-whatsapp {
+      background: linear-gradient(135deg, #25d366 0%, #1da851 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.25);
+    }
+
+    /* Branding Footer */
+    .brand-footer {
+      background-color: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .brand-footer a {
+      color: var(--gold-light);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .brand-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* =====================================================================
+       Discreet Floating Audio Bar (Bottom-Left) & Host Lock Button (Bottom-Right)
+       ===================================================================== */
+    .audio-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 14px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(6, 37, 29, 0.96);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 6px 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+    }
+
+    .audio-ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background-color: var(--bg-elevated);
+      color: var(--gold-light);
+      border: 1px solid var(--gold-dim);
+      border-radius: 999px;
+      padding: 6px 12px;
+      min-height: 36px;
+      font-family: 'Noto Naskh Arabic', 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .audio-ctrl-btn:hover {
+      background-color: var(--gold);
+      color: var(--bg-deep);
+    }
+
+    .audio-status-text {
+      color: var(--muted);
+      font-size: 0.74rem;
+      padding: 0 4px;
+      max-width: 130px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .host-float-btn {
+      position: fixed;
+      bottom: 16px;
+      right: 14px;
+      z-index: 60;
+      background: linear-gradient(135deg, #f9e396 0%, #e4bc48 100%);
+      color: #041d17;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      min-height: 46px;
+      font-family: 'Noto Naskh Arabic', 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    body.en .host-float-btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .host-float-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    @media (max-width: 480px) {
+      .audio-status-text {
+        display: none;
+      }
+      .audio-bar {
+        bottom: 14px;
+        left: 10px;
+        padding: 5px 8px;
+      }
+      .audio-ctrl-btn {
+        padding: 6px 10px;
+        font-size: 0.76rem;
+      }
+      .host-float-btn {
+        bottom: 14px;
+        right: 10px;
+        padding: 10px 14px;
+        font-size: 0.84rem;
+      }
+    }
+
+    /* Modals (Calendar & PIN-Protected Host Generator) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background-color: rgba(2, 14, 10, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 22px 20px;
+      color: var(--cream);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .field-input {
+      width: 100%;
+      background-color: var(--bg-deep);
+      color: var(--cream);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 14px;
+      min-height: 44px;
+      font-size: 1rem;
+      margin-top: 8px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--bg-deep);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      background-color: var(--bg-deep);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 14px;
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .url-box {
+      background-color: var(--bg-deep);
+      border: 1px solid var(--gold-dim);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+      margin-top: 10px;
+    }
+
+    .feedback-msg {
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    /* Non-intrusive audio tooltip */
+    .audio-tooltip {
+      position: fixed;
+      bottom: 70px;
+      left: 14px;
+      z-index: 65;
+      max-width: 280px;
+      background-color: var(--bg-card);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      display: none;
+    }
+
+    .audio-tooltip.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle Geometric SVG Background Pattern -->
+  <div class="islamic-pattern-bg" aria-hidden="true"></div>
+
+  <!-- Real HTML5 Background Audio Element (Insert your exact "بزمِ رحمت پہ لاکھوں سلام" MP3 in AUDIO_URL below) -->
+  <audio id="bazmAudio" loop preload="auto"></audio>
+
+  <!-- Main Invitation Content (Opens Directly — No Blocking Overlay) -->
+  <div class="main-wrapper">
+    <!-- Top Language Toggle -->
+    <div class="top-bar">
+      <button type="button" id="langToggleBtn" class="lang-btn">English</button>
+    </div>
+
+    <!-- Top Glowing Durood-o-Salam Banner -->
+    <div class="durood-banner">
+      <div class="durood-arabic arabic-text">
+        اَلصَّلٰوۃُ وَالسَّلَامُ عَلَیْکَ یَا رَسُوْلَ اللّٰہ ﷺ
+      </div>
+    </div>
+
+    <!-- Arched Mehrab Hero Section -->
+    <header class="hero-mehrab">
+      <div class="bismillah-text arabic-text">بِسْمِ اللّٰہِ الرَّحْمٰنِ الرَّحِیْمِ</div>
+
+      <!-- Personalized Guest Greeting Banner below Bismillah -->
+      <div id="mainGuestBanner" class="guest-banner" aria-live="polite"></div>
+
+      <h1 class="hero-title urdu-display"
+          data-ur="پروقار عظیم الشان ختمِ بخاری شریف"
+          data-en="Grand Khatm-e-Bukhari Sharif">
+        پروقار عظیم الشان ختمِ بخاری شریف
+      </h1>
+
+      <div class="hero-venue"
+           data-ur="جامعہ اسلامیہ انوار العلوم، ملتان"
+           data-en="Jamia Islamia Anwar-ul-Uloom, Multan">
+        جامعہ اسلامیہ انوار العلوم، ملتان
+      </div>
+
+      <div class="hero-date"
+           data-ur="27 دسمبر 2026ء (بروز اتوار، صبح 10:00 بجے)"
+           data-en="Sunday, December 27, 2026 (10:00 AM PKT)">
+        27 دسمبر 2026ء (بروز اتوار، صبح 10:00 بجے)
+      </div>
+
+      <!-- Live Countdown Timer -->
+      <div id="countdownHeading" class="countdown-heading"
+           data-ur="تقریب کے آغاز میں بقیہ وقت"
+           data-en="Time Remaining Until the Gathering Begins">
+        تقریب کے آغاز میں بقیہ وقت
+      </div>
+
+      <div id="countdownContainer">
+        <div class="countdown-grid">
+          <div class="time-box">
+            <span id="daysVal" class="time-num">00</span>
+            <span class="time-label" data-ur="دن" data-en="Days">دن</span>
+          </div>
+          <div class="time-box">
+            <span id="hoursVal" class="time-num">00</span>
+            <span class="time-label" data-ur="گھنٹے" data-en="Hours">گھنٹے</span>
+          </div>
+          <div class="time-box">
+            <span id="minsVal" class="time-num">00</span>
+            <span class="time-label" data-ur="منٹ" data-en="Minutes">منٹ</span>
+          </div>
+          <div class="time-box">
+            <span id="secsVal" class="time-num">00</span>
+            <span class="time-label" data-ur="سیکنڈ" data-en="Seconds">سیکنڈ</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Event Details Cards -->
+    <section class="section-card">
+      <h2 class="section-heading urdu-display"
+          data-ur="تقریب کی تفصیلات"
+          data-en="Event Details">
+        تقریب کی تفصیلات
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="info-card">
+          <div class="info-kicker" data-ur="تاریخ" data-en="Date">تاریخ</div>
+          <div class="info-value"
+               data-ur="27 دسمبر 2026ء"
+               data-en="December 27, 2026">
+            27 دسمبر 2026ء
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-kicker" data-ur="وقت" data-en="Time">وقت</div>
+          <div class="info-value"
+               data-ur="بروز اتوار، صبح 10:00 بجے"
+               data-en="Sunday, 10:00 AM PKT">
+            بروز اتوار، صبح 10:00 بجے
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-kicker" data-ur="مقام" data-en="Venue">مقام</div>
+          <div class="info-value"
+               data-ur="جامعہ اسلامیہ انوار العلوم، ملتان"
+               data-en="Jamia Islamia Anwar-ul-Uloom, Multan">
+            جامعہ اسلامیہ انوار العلوم، ملتان
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons: Google Maps, Add to Calendar, WhatsApp Share -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
+        <a id="mapsBtn"
+           class="action-btn action-btn-gold"
+           href="https://www.google.com/maps/search/?api=1&query=Jamia+Islamia+Anwar-ul-Uloom+Multan"
+           target="_blank"
+           rel="noopener"
+           data-ur="📍 تقریب کی لوکیشن دیکھیں"
+           data-en="📍 View Event Location">
+          📍 تقریب کی لوکیشن دیکھیں
+        </a>
+
+        <button type="button"
+                id="openCalendarModalBtn"
+                class="action-btn action-btn-emerald"
+                data-ur="📅 کیلنڈر میں محفوظ کریں"
+                data-en="📅 Add to Calendar">
+          📅 کیلنڈر میں محفوظ کریں
+        </button>
+
+        <a id="mainWaShareBtn"
+           class="action-btn action-btn-whatsapp"
+           href="https://wa.me/"
+           target="_blank"
+           rel="noopener"
+           data-ur="💬 واٹس ایپ پر شیئر کریں"
+           data-en="💬 Share on WhatsApp">
+          💬 واٹس ایپ پر شیئر کریں
+        </a>
+      </div>
+    </section>
+
+    <!-- Key Figures / Hosts Section -->
+    <section class="section-card">
+      <h2 class="section-heading urdu-display"
+          data-ur="سرپرستی و خصوصی خطاب"
+          data-en="Patronage &amp; Keynote Address">
+        سرپرستی و خصوصی خطاب
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="figure-card">
+          <div class="figure-role"
+               data-ur="سرپرستِ اعلیٰ"
+               data-en="Patron">
+            سرپرستِ اعلیٰ
+          </div>
+          <div class="figure-name"
+               data-ur="حضرت علامہ سید مظہر سعید کاظمی صاحب"
+               data-en="Hazrat Allama Syed Mazhar Saeed Kazmi">
+            حضرت علامہ سید مظہر سعید کاظمی صاحب
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-role"
+               data-ur="خصوصی خطاب"
+               data-en="Keynote Address">
+            خصوصی خطاب
+          </div>
+          <div class="figure-name"
+               data-ur="علامہ سید ارشد سعید کاظمی صاحب"
+               data-en="Allama Syed Arshad Saeed Kazmi">
+            علامہ سید ارشد سعید کاظمی صاحب
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Branding Footer -->
+    <footer class="brand-footer">
+      <div>
+        Powered by <a href="https://wa.me/923277655240" target="_blank" rel="noopener">Digital Dawat</a>
+      </div>
+      <div class="mt-2">
+        WhatsApp: <a href="https://wa.me/923277655240" target="_blank" rel="noopener">0327-7655240</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Subtle Tooltip when AUDIO_URL is empty -->
+  <div id="audioTooltip" class="audio-tooltip" role="status" aria-live="polite"></div>
+
+  <!-- Discreet Floating Bottom-Left Audio Control Bar -->
+  <div id="audioControlBar" class="audio-bar" aria-label="Background Audio Controls">
+    <button type="button" id="audioPlayPauseBtn" class="audio-ctrl-btn" aria-label="Play or Pause Audio">
+      <span id="audioPlayIcon">▶</span>
+      <span id="audioPlayLabel" data-ur="چلائیں" data-en="Play">چلائیں</span>
+    </button>
+    <button type="button" id="audioMuteBtn" class="audio-ctrl-btn" aria-label="Mute or Unmute Audio">
+      <span id="audioMuteIcon">🔊</span>
+      <span id="audioMuteLabel" data-ur="خاموش" data-en="Mute">خاموش</span>
+    </button>
+    <span id="audioStatusLabel" class="audio-status-text">بزمِ رحمت آڈیو</span>
+  </div>
+
+  <!-- Floating Bottom-Right PIN-Protected Host Button -->
+  <button type="button" id="openHostModalBtn" class="host-float-btn">
+    <span data-ur="🔒 ذاتی دعوت نامہ بنائیں" data-en="🔒 Personalize Link">🔒 ذاتی دعوت نامہ بنائیں</span>
+  </button>
+
+  <!-- Add to Calendar Modal (Google Calendar + .ICS Download) -->
+  <div id="calendarModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="calendarModalTitle">
+    <div class="modal-box">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h3 id="calendarModalTitle" class="text-lg font-bold" style="color: var(--gold-light);"
+            data-ur="📅 کیلنڈر میں محفوظ کریں" data-en="📅 Add to Calendar">
+          📅 کیلنڈر میں محفوظ کریں
+        </h3>
+        <button type="button" id="closeCalendarModalBtn" class="btn-outline" style="padding: 4px 12px; min-height: 36px;">✕</button>
+      </div>
+
+      <p class="text-sm mb-4" style="color: var(--muted);"
+         data-ur="اپنا پسندیدہ کیلنڈر منتخب کریں:"
+         data-en="Choose your preferred calendar:">
+        اپنا پسندیدہ کیلنڈر منتخب کریں:
+      </p>
+
+      <div class="flex flex-col gap-3">
+        <a id="googleCalLink"
+           class="btn-gold w-full"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D9%BE%D8%B1%D9%88%D9%82%D8%A7%D8%B1+%D8%B9%D8%B8%DB%8C%D9%85+%D8%A7%D9%84%D8%B4%D8%A7%D9%86+%D8%AE%D8%AA%D9%85%D9%90+%D8%A8%D8%AE%D8%A7%D8%B1%DB%8C+%D8%B4%D8%B1%DB%8C%D9%81&dates=20261227T050000Z%2F20261227T080000Z&details=%D8%B3%D8%B1%D9%BE%D8%B1%D8%B3%D8%AA%D9%90+%D8%A7%D8%B9%D9%84%DB%8C%D9%B0%3A+%D8%AD%D8%B6%D8%B1%D8%AA+%D8%B9%D9%84%D8%A7%D9%85%DB%81+%D8%B3%DB%8C%D8%AF+%D9%85%D8%B8%DB%81%D8%B1+%D8%B3%D8%B9%DB%8C%D8%AF+%DA%A9%D8%A7%D8%B8%D9%85%DB%8C+%D8%B5%D8%A7%D8%AD%D8%A8+%7C+%D8%AE%D8%B5%D9%88%D8%B5%DB%8C+%D8%AE%D8%B7%D8%A7%D8%A8%3A+%D8%B9%D9%84%D8%A7%D9%85%DB%81+%D8%B3%DB%8C%D8%AF+%D8%A7%D8%B1%D8%B4%D8%AF+%D8%B3%D8%B9%DB%8C%D8%AF+%DA%A9%D8%A7%D8%B8%D9%85%DB%8C+%D8%B5%D8%A7%D8%AD%D8%A8&location=%D8%AC%D8%A7%D9%85%D8%B9%DB%81+%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C%DB%81+%D8%A7%D9%86%D9%88%D8%A7%D8%B1+%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85%D8%8C+%D9%85%D9%84%D8%AA%D8%A7%D9%86"
+           target="_blank"
+           rel="noopener"
+           data-ur="🗓 Google Calendar میں شامل کریں"
+           data-en="🗓 Add to Google Calendar">
+          🗓 Google Calendar میں شامل کریں
+        </a>
+
+        <button type="button" id="downloadIcsBtn" class="btn-outline w-full"
+                data-ur="⬇ .ICS فائل ڈاؤن لوڈ کریں (iPhone / Android / Outlook)"
+                data-en="⬇ Download .ICS File (iPhone / Android / Outlook)">
+          ⬇ .ICS فائل ڈاؤن لوڈ کریں (iPhone / Android / Outlook)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN-Protected Host Modal (PIN: 1448) -->
+  <div id="hostModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hostModalTitle">
+    <div class="modal-box">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="hostModalTitle" class="text-lg font-bold" style="color: var(--gold-light);"
+            data-ur="🔒 ذاتی دعوت نامہ بنائیں" data-en="🔒 Personalize Link">
+          🔒 ذاتی دعوت نامہ بنائیں
+        </h3>
+        <button type="button" id="closeHostModalBtn" class="btn-outline" style="padding: 4px 12px; min-height: 36px;">✕</button>
+      </div>
+
+      <!-- Locked View -->
+      <div id="pinView">
+        <label for="pinInput" class="block mt-3 text-sm" style="color: var(--muted);"
+               data-ur="انتظامیہ پن کوڈ درج کریں:"
+               data-en="Enter Host PIN:">
+          انتظامیہ پن کوڈ درج کریں:
+        </label>
+        <input id="pinInput" type="password" class="field-input" inputmode="numeric" maxlength="8" autocomplete="off" />
+        <button type="button" id="unlockBtn" class="btn-gold w-full"
+                data-ur="ان لاک کریں" data-en="Unlock">
+          ان لاک کریں
+        </button>
+        <div id="pinMsg" class="feedback-msg"></div>
+      </div>
+
+      <!-- Unlocked View -->
+      <div id="generatorView" style="display: none;">
+        <label for="guestNameInput" class="block mt-3 text-sm" style="color: var(--muted);"
+               data-ur="مہمان کا نام درج کریں:"
+               data-en="Enter Guest Name:">
+          مہمان کا نام درج کریں:
+        </label>
+        <input id="guestNameInput" type="text" class="field-input" placeholder="مثال: حاجی محمد اکرم" autocomplete="off" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button type="button" id="applyPreviewBtn" class="btn-gold"
+                  data-ur="یہیں پر دیکھیں" data-en="Preview in Place">
+            یہیں پر دیکھیں
+          </button>
+          <button type="button" id="copyUrlBtn" class="btn-outline"
+                  data-ur="لنک کاپی کریں" data-en="Copy Link">
+            لنک کاپی کریں
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+          <a id="waShareBtn" class="btn-gold" href="https://wa.me/" target="_blank" rel="noopener"
+             data-ur="واٹس ایپ شیئر" data-en="Share on WhatsApp">
+            واٹس ایپ شیئر
+          </a>
+          <button type="button" id="relockBtn" class="btn-outline"
+                  data-ur="🔒 دوبارہ لاک کریں" data-en="🔒 Lock Again">
+            🔒 دوبارہ لاک کریں
+          </button>
+        </div>
+
+        <div id="generatedUrlBox" class="url-box"></div>
+        <div id="genMsg" class="feedback-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // AUDIO CONFIGURATION
+    // Paste your exact "بزمِ رحمت پہ لاکھوں سلام" MP3 file path or URL below:
+    // Example: const AUDIO_URL = "bazm-e-rehmat.mp3";
+    // =========================================================================
+    const AUDIO_URL = "";
+
+    (function () {
+      "use strict";
+
+      var HOST_PIN = "1448";
+      var EVENT_TIMESTAMP = new Date("2026-12-27T10:00:00+05:00").getTime();
+      var currentLang = "ur";
+      var currentGuestName = "";
+      var isUnlocked = false;
+      var tooltipTimer = null;
+
+      var audioEl = document.getElementById("bazmAudio");
+      var hasAudioSource = Boolean(AUDIO_URL && AUDIO_URL.trim() !== "");
+
+      if (audioEl) {
+        audioEl.volume = 0.35;
+        if (hasAudioSource) {
+          audioEl.src = AUDIO_URL.trim();
+        }
+      }
+
+      // --- 1. Read & Safely Decode Guest Name (?guest=, ?name=, ?id=, or hash) ---
+      function getGuestNameFromUrl() {
+        try {
+          var params = new URLSearchParams(window.location.search || "");
+          var raw = params.get("guest") || params.get("name") || params.get("id") || "";
+          if (!raw && window.location.hash && window.location.hash.length > 1) {
+            var hashStr = window.location.hash.slice(1);
+            if (hashStr.indexOf("=") !== -1) {
+              var hashParams = new URLSearchParams(hashStr);
+              raw = hashParams.get("guest") || hashParams.get("name") || hashParams.get("id") || "";
+            } else {
+              raw = decodeURIComponent(hashStr);
+            }
+          }
+          return String(raw).replace(/\+/g, " ").trim();
+        } catch (err) {
+          return "";
+        }
+      }
+
+      function renderGuestTexts() {
+        var mainBannerEl = document.getElementById("mainGuestBanner");
+        if (!mainBannerEl) return;
+
+        if (currentGuestName) {
+          mainBannerEl.textContent = currentLang === "en"
+            ? "Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh\nRespected " + currentGuestName + " Sahib!\nWe warmly welcome you from the depths of our hearts to this blessed gathering."
+            : "السلام علیکم ورحمۃ اللہ وبرکاتہ\nمحترم جناب " + currentGuestName + " صاحب!\nآپ کو اس بابرکت محفل میں دل کی گہرائیوں سے خوش آمدید کہتے ہیں۔";
+        } else {
+          mainBannerEl.textContent = currentLang === "en"
+            ? "Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh\nHonorable Guest!\nWe warmly welcome you from the depths of our hearts to this blessed gathering."
+            : "السلام علیکم ورحمۃ اللہ وبرکاتہ\nمعزز مہمانِ گرامی!\nآپ کو اس بابرکت محفل میں دل کی گہرائیوں سے خوش آمدید کہتے ہیں۔";
+        }
+      }
+
+      function updateMainWaShare() {
+        var btn = document.getElementById("mainWaShareBtn");
+        if (!btn) return;
+        var url = buildGuestUrl(currentGuestName);
+        var msg = currentGuestName
+          ? "السلام علیکم ورحمۃ اللہ وبرکاتہ!\nمحترم جناب " + currentGuestName + " صاحب!\nپروقار عظیم الشان ختمِ بخاری شریف (جامعہ اسلامیہ انوار العلوم، ملتان — 27 دسمبر 2026ء، صبح 10:00 بجے) کا ذاتی دعوت نامہ:\n" + url
+          : "السلام علیکم ورحمۃ اللہ وبرکاتہ!\nپروقار عظیم الشان ختمِ بخاری شریف (جامعہ اسلامیہ انوار العلوم، ملتان — 27 دسمبر 2026ء، صبح 10:00 بجے) کا دعوت نامہ:\n" + url;
+        btn.href = "https://wa.me/?text=" + encodeURIComponent(msg);
+      }
+
+      // --- 2. Audio Playback & Discreet Tooltip ---
+      function showAudioTooltip(text) {
+        var tip = document.getElementById("audioTooltip");
+        if (!tip) return;
+        tip.textContent = text;
+        tip.classList.add("visible");
+        if (tooltipTimer) clearTimeout(tooltipTimer);
+        tooltipTimer = setTimeout(function () {
+          tip.classList.remove("visible");
+        }, 4200);
+      }
+
+      function updateAudioUI() {
+        var playIcon = document.getElementById("audioPlayIcon");
+        var playLabel = document.getElementById("audioPlayLabel");
+        var muteIcon = document.getElementById("audioMuteIcon");
+        var muteLabel = document.getElementById("audioMuteLabel");
+        var statusLabel = document.getElementById("audioStatusLabel");
+
+        var isPlaying = audioEl && !audioEl.paused && hasAudioSource;
+        var isMuted = audioEl && audioEl.muted;
+
+        if (playIcon) playIcon.textContent = isPlaying ? "⏸" : "▶";
+        if (playLabel) {
+          playLabel.textContent = isPlaying
+            ? (currentLang === "en" ? "Pause" : "روکیں")
+            : (currentLang === "en" ? "Play" : "چلائیں");
+        }
+
+        if (muteIcon) muteIcon.textContent = isMuted ? "🔇" : "🔊";
+        if (muteLabel) {
+          muteLabel.textContent = isMuted
+            ? (currentLang === "en" ? "Unmute" : "آواز کھولیں")
+            : (currentLang === "en" ? "Mute" : "خاموش");
+        }
+
+        if (statusLabel) {
+          if (!hasAudioSource) {
+            statusLabel.textContent = currentLang === "en" ? "Add MP3 URL" : "MP3 فائل شامل کریں";
+          } else if (isPlaying) {
+            statusLabel.textContent = currentLang === "en" ? "Playing" : "چل رہی ہے";
+          } else {
+            statusLabel.textContent = currentLang === "en" ? "Paused" : "رکی ہوئی ہے";
+          }
+        }
+      }
+
+      function tryAutoPlayAudio() {
+        if (!audioEl || !hasAudioSource) {
+          updateAudioUI();
+          return;
+        }
+        var p = audioEl.play();
+        if (p && typeof p.then === "function") {
+          p.then(function () {
+            updateAudioUI();
+          }).catch(function () {
+            // Browser blocked autoplay; user can click discreet Play button
+            updateAudioUI();
+          });
+        } else {
+          updateAudioUI();
+        }
+      }
+
+      // --- 3. Live Countdown Timer ---
+      function updateCountdown() {
+        var headingEl = document.getElementById("countdownHeading");
+        var containerEl = document.getElementById("countdownContainer");
+        if (!containerEl) return;
+
+        var diff = EVENT_TIMESTAMP - Date.now();
+        if (diff <= 0) {
+          if (headingEl) headingEl.style.display = "none";
+          var msg = currentLang === "en"
+            ? "Alhamdulillah! The Gathering Has Begun"
+            : "الحمد للہ! تقریب کا آغاز ہو چکا ہے";
+          containerEl.innerHTML = '<div class="commenced-banner">' + msg + '</div>';
+          return;
+        }
+
+        if (headingEl) headingEl.style.display = "block";
+
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff / 3600000) % 24);
+        var m = Math.floor((diff / 60000) % 60);
+        var s = Math.floor((diff / 1000) % 60);
+
+        var dEl = document.getElementById("daysVal");
+        var hEl = document.getElementById("hoursVal");
+        var mEl = document.getElementById("minsVal");
+        var sEl = document.getElementById("secsVal");
+        if (dEl && hEl && mEl && sEl) {
+          dEl.textContent = String(d).padStart(2, "0");
+          hEl.textContent = String(h).padStart(2, "0");
+          mEl.textContent = String(m).padStart(2, "0");
+          sEl.textContent = String(s).padStart(2, "0");
+        }
+      }
+
+      // --- 4. Downloadable RFC 5545 .ICS Calendar File ---
+      function downloadIcsFile() {
+        var icsLines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Digital Dawat//Khatm-e-Bukhari Sharif//UR",
+          "CALSCALE:GREGORIAN",
+          "METHOD:PUBLISH",
+          "BEGIN:VEVENT",
+          "UID:khatm-e-bukhari-multan-20261227@digitaldawat",
+          "DTSTAMP:20261218T023200Z",
+          "DTSTART:20261227T050000Z",
+          "DTEND:20261227T080000Z",
+          "SUMMARY:پروقار عظیم الشان ختمِ بخاری شریف",
+          "LOCATION:جامعہ اسلامیہ انوار العلوم، ملتان",
+          "DESCRIPTION:سرپرستِ اعلیٰ: حضرت علامہ سید مظہر سعید کاظمی صاحب | خصوصی خطاب: علامہ سید ارشد سعید کاظمی صاحب | Jamia Islamia Anwar-ul-Uloom, Multan",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+
+        try {
+          var blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
+          var link = document.createElement("a");
+          link.href = URL.createObjectURL(blob);
+          link.download = "khatm-e-bukhari-multan.ics";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () {
+            URL.revokeObjectURL(link.href);
+          }, 1500);
+        } catch (err) {
+          // Safe fallback ignored if restricted sandbox blocks Blob download
+        }
+      }
+
+      // --- 5. Bilingual Toggle (Urdu RTL <-> English LTR) ---
+      function setLanguage(lang) {
+        currentLang = lang === "en" ? "en" : "ur";
+        var isEn = currentLang === "en";
+        document.body.classList.toggle("en", isEn);
+        document.documentElement.lang = isEn ? "en" : "ur";
+        document.documentElement.dir = isEn ? "ltr" : "rtl";
+
+        var toggleBtn = document.getElementById("langToggleBtn");
+        if (toggleBtn) toggleBtn.textContent = isEn ? "اردو" : "English";
+
+        var els = document.querySelectorAll("[data-ur][data-en]");
+        for (var i = 0; i < els.length; i++) {
+          els[i].textContent = isEn ? els[i].getAttribute("data-en") : els[i].getAttribute("data-ur");
+        }
+
+        renderGuestTexts();
+        updateMainWaShare();
+        updateCountdown();
+        updateAudioUI();
+      }
+
+      // --- 6. PIN-Protected Host Link Generator (PIN: 1448) ---
+      function buildGuestUrl(name) {
+        var base = window.location.href.split("?")[0].split("#")[0];
+        if (!name) return base;
+        return base + "?guest=" + encodeURIComponent(name);
+      }
+
+      function updateGeneratorOutputs() {
+        var input = document.getElementById("guestNameInput");
+        var urlBox = document.getElementById("generatedUrlBox");
+        var waBtn = document.getElementById("waShareBtn");
+        var name = input ? input.value.trim() : "";
+        var url = buildGuestUrl(name);
+
+        if (urlBox) urlBox.textContent = url;
+        if (waBtn) {
+          var text = name
+            ? "السلام علیکم ورحمۃ اللہ وبرکاتہ!\nمحترم جناب " + name + " صاحب!\nپروقار عظیم الشان ختمِ بخاری شریف (جامعہ اسلامیہ انوار العلوم، ملتان — 27 دسمبر 2026ء، صبح 10:00 بجے) کا ذاتی دعوت نامہ:\n" + url
+            : "السلام علیکم ورحمۃ اللہ وبرکاتہ!\nپروقار عظیم الشان ختمِ بخاری شریف (جامعہ اسلامیہ انوار العلوم، ملتان — 27 دسمبر 2026ء، صبح 10:00 بجے) کا دعوت نامہ:\n" + url;
+          waBtn.href = "https://wa.me/?text=" + encodeURIComponent(text);
+        }
+      }
+
+      function syncModalViews() {
+        var pinView = document.getElementById("pinView");
+        var genView = document.getElementById("generatorView");
+        var nameInput = document.getElementById("guestNameInput");
+        if (isUnlocked) {
+          if (pinView) pinView.style.display = "none";
+          if (genView) genView.style.display = "block";
+          if (nameInput && !nameInput.value) nameInput.value = currentGuestName;
+          updateGeneratorOutputs();
+        } else {
+          if (pinView) pinView.style.display = "block";
+          if (genView) genView.style.display = "none";
+        }
+      }
+
+      function copyToClipboard(text, callback) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(function () {
+            callback(true);
+          }).catch(function () {
+            callback(copyFallback(text));
+          });
+        } else {
+          callback(copyFallback(text));
+        }
+      }
+
+      function copyFallback(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      // --- 7. Initialize App ---
+      function init() {
+        currentGuestName = getGuestNameFromUrl();
+        renderGuestTexts();
+        updateMainWaShare();
+        updateCountdown();
+        updateAudioUI();
+        setInterval(updateCountdown, 1000);
+
+        // Attempt autoplay directly on load (without any blocking overlay)
+        tryAutoPlayAudio();
+
+        // Audio controls
+        var playPauseBtn = document.getElementById("audioPlayPauseBtn");
+        if (playPauseBtn) {
+          playPauseBtn.addEventListener("click", function () {
+            if (!hasAudioSource) {
+              showAudioTooltip(
+                currentLang === "en"
+                  ? 'Attach your MP3 file URL to const AUDIO_URL = "" in index.html.'
+                  : 'اپنی "بزمِ رحمت پہ لاکھوں سلام" MP3 فائل کو AUDIO_URL میں شامل کریں۔'
+              );
+              updateAudioUI();
+              return;
+            }
+            if (audioEl.paused) {
+              tryAutoPlayAudio();
+            } else {
+              audioEl.pause();
+              updateAudioUI();
+            }
+          });
+        }
+
+        var muteBtn = document.getElementById("audioMuteBtn");
+        if (muteBtn) {
+          muteBtn.addEventListener("click", function () {
+            if (!audioEl) return;
+            audioEl.muted = !audioEl.muted;
+            updateAudioUI();
+          });
+        }
+
+        if (audioEl) {
+          audioEl.addEventListener("play", updateAudioUI);
+          audioEl.addEventListener("pause", updateAudioUI);
+        }
+
+        // Language toggle
+        var langBtn = document.getElementById("langToggleBtn");
+        if (langBtn) {
+          langBtn.addEventListener("click", function () {
+            setLanguage(currentLang === "ur" ? "en" : "ur");
+          });
+        }
+
+        // Calendar Modal
+        var calModal = document.getElementById("calendarModal");
+        var openCalBtn = document.getElementById("openCalendarModalBtn");
+        var closeCalBtn = document.getElementById("closeCalendarModalBtn");
+        var downloadIcsBtn = document.getElementById("downloadIcsBtn");
+
+        if (openCalBtn && calModal) {
+          openCalBtn.addEventListener("click", function () {
+            calModal.classList.add("open");
+          });
+        }
+        if (closeCalBtn && calModal) {
+          closeCalBtn.addEventListener("click", function () {
+            calModal.classList.remove("open");
+          });
+        }
+        if (calModal) {
+          calModal.addEventListener("click", function (ev) {
+            if (ev.target === calModal) calModal.classList.remove("open");
+          });
+        }
+        if (downloadIcsBtn) {
+          downloadIcsBtn.addEventListener("click", downloadIcsFile);
+        }
+
+        // Host Modal (PIN: 1448)
+        var modal = document.getElementById("hostModal");
+        var openBtn = document.getElementById("openHostModalBtn");
+        var closeBtn = document.getElementById("closeHostModalBtn");
+        var unlockBtn = document.getElementById("unlockBtn");
+        var pinInput = document.getElementById("pinInput");
+        var pinMsg = document.getElementById("pinMsg");
+        var guestInput = document.getElementById("guestNameInput");
+        var previewBtn = document.getElementById("applyPreviewBtn");
+        var copyBtn = document.getElementById("copyUrlBtn");
+        var relockBtn = document.getElementById("relockBtn");
+        var genMsg = document.getElementById("genMsg");
+
+        if (openBtn && modal) {
+          openBtn.addEventListener("click", function () {
+            syncModalViews();
+            modal.classList.add("open");
+            if (pinMsg) pinMsg.textContent = "";
+            if (genMsg) genMsg.textContent = "";
+          });
+        }
+        if (closeBtn && modal) {
+          closeBtn.addEventListener("click", function () {
+            modal.classList.remove("open");
+          });
+        }
+        if (modal) {
+          modal.addEventListener("click", function (ev) {
+            if (ev.target === modal) modal.classList.remove("open");
+          });
+        }
+
+        function handleUnlock() {
+          if (pinInput && pinInput.value.trim() === HOST_PIN) {
+            isUnlocked = true;
+            if (pinInput) pinInput.value = "";
+            if (pinMsg) pinMsg.textContent = "";
+            syncModalViews();
+          } else if (pinMsg) {
+            pinMsg.textContent = currentLang === "en" ? "Incorrect PIN." : "پن کوڈ درست نہیں ہے۔";
+          }
+        }
+
+        if (unlockBtn) unlockBtn.addEventListener("click", handleUnlock);
+        if (pinInput) {
+          pinInput.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter") handleUnlock();
+          });
+        }
+
+        if (guestInput) {
+          guestInput.addEventListener("input", updateGeneratorOutputs);
+        }
+
+        if (previewBtn) {
+          previewBtn.addEventListener("click", function () {
+            currentGuestName = guestInput ? guestInput.value.trim() : "";
+            renderGuestTexts();
+            updateMainWaShare();
+            updateGeneratorOutputs();
+            try {
+              window.history.replaceState({}, "", buildGuestUrl(currentGuestName));
+            } catch (err) {
+              // Ignore restricted sandbox history
+            }
+            if (genMsg) {
+              genMsg.textContent = currentLang === "en"
+                ? "Guest greeting updated!"
+                : "مہمان کا نام اپ ڈیٹ ہو گیا ہے۔";
+            }
+          });
+        }
+
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function () {
+            var url = buildGuestUrl(guestInput ? guestInput.value.trim() : "");
+            copyToClipboard(url, function (ok) {
+              if (genMsg) {
+                genMsg.textContent = ok
+                  ? (currentLang === "en" ? "Link copied!" : "لنک کاپی ہو گیا ہے۔")
+                  : (currentLang === "en" ? "Please copy the URL from the box above." : "برائے کرم اوپر باکس سے لنک کاپی کریں۔");
+              }
+            });
+          });
+        }
+
+        if (relockBtn) {
+          relockBtn.addEventListener("click", function () {
+            isUnlocked = false;
+            syncModalViews();
+          });
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
