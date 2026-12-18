@@ -1249,7 +1249,8 @@
         // Audio controls
         var playPauseBtn = document.getElementById("audioPlayPauseBtn");
         if (playPauseBtn) {
-          playPauseBtn.addEventListener("click", function () {
+          playPauseBtn.addEventListener("click", function ()
+                                        if (audioEl && !hasAudioSource) { audioEl.src = "salam.mp3"; audioEl.load(); hasAudioSource = true; }{
             if (!hasAudioSource) {
               showAudioTooltip(
                 currentLang === "en"
